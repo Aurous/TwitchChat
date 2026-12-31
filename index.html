@@ -2,11 +2,13 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <title></title>
+    <title>TwitchChat overlay</title>
+    <link rel="icon" href="data:,">
     <script src="js/tmi.min.js"></script>
     <script src="js/purify.min.js"></script>
-    <!-- <link rel="stylesheet" href="configs/config.css"> -->
     <script type="module">
+      import playDemo from './js/demo.js';
+
       const configs = {
         default: {
           css: './configs/config.default.css',
@@ -18,21 +20,27 @@
         }
       }
       const urlParams = new URLSearchParams(window.location.search);
-      const config = (urlParams.get('config')) || 'default';
-      const head = document.getElementsByTagName("head")[0];
+      const requested = urlParams.get('config');
+      const config = Object.hasOwn(configs, requested) ? requested : 'default';
       const styleConfig = { rel: "stylesheet", type: "text/css", href: configs[config].css };
-      const stylesheet = head.appendChild(Object.assign(document.createElement('link'),styleConfig));
+      document.head.appendChild(Object.assign(document.createElement('link'), styleConfig));
       import(configs[config].js).then(({default: Config})=>{
         const chat = document.querySelector('#chat');
         const conf = new Config(urlParams.get('users'), urlParams.get('max'), chat);
         const users = conf.getUsers();
-        chat.innerHTML = `Loading messages from ${users.join(', ')}`;
+        if (!urlParams.get('users')) return playDemo(conf);
+        const status = document.createElement('p');
+        status.className = 'message';
+        status.textContent = users.length ? `Loading messages from ${users.join(', ')}` : 'No valid channel names in "users"';
+        chat.replaceChildren(status);
+        if (!users.length) return;
+        // No identity is passed, so this is an anonymous, read-only connection.
         const client = new tmi.Client({ connection: { secure: true, reconnect: true }, channels: users });
-        client.connect();
         client.on('message', (channel, tags, message, self) => {
           conf.logicMessage(tags.username, message);
         });
-      }).catch(error=>console.log(error));
+        return client.connect();
+      }).catch(error=>console.error(error));
     </script>
   </head>
   <body>

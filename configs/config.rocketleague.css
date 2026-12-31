@@ -1,5 +1,5 @@
-@font-face { font-family: 'Arial Narrow'; src: url('../woff/ArialNarrow.woff') format('woff'); }
-p { font-family: "Arial Narrow", serif; }
+@font-face { font-family: 'Archivo Narrow'; src: url('../woff/ArchivoNarrow.woff2') format('woff2'); }
+p { font-family: "Archivo Narrow", "Arial Narrow", sans-serif; }
 .blue { color: blue; }
 .orange { color: orange; }
 .message { margin-block-start: 0em !important; margin-block-end: 0em !important; }
