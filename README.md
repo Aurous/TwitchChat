@@ -2,6 +2,8 @@
 
 A small Twitch chat overlay for OBS browser sources. It reads one or more public chats anonymously, so there is no login and no API key, and it never sends messages. Plain HTML, CSS and JavaScript with no build step.
 
+**[Live demo](https://aurous.github.io/TwitchChat/)** with sample messages, also in the [Rocket League theme](https://aurous.github.io/TwitchChat/?config=rl).
+
 ![Default theme showing sample chat messages](docs/default.png)
 
 ![Rocket League theme showing sample chat messages](docs/rocketleague.png)
