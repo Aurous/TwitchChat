@@ -57,3 +57,7 @@ To change the markup or logic, override methods of the `Twitch` class in your `.
 * [tmi.js](https://tmijs.com/) 1.8.5, MIT ([license](js/tmi.LICENSE))
 * [DOMPurify](https://github.com/cure53/DOMPurify) 3.5.3, Apache 2.0 or MPL 2.0
 * [Archivo Narrow](https://github.com/Omnibus-Type/ArchivoNarrow), SIL Open Font License 1.1 ([license](woff/OFL.txt))
+
+## License
+
+[MIT](LICENSE). The libraries and font above keep their own licenses.
